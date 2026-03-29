@@ -4,10 +4,10 @@
 #define SHIFT_PIN_SHCP 6
 #define SHIFT_PIN_STCP 5
 #define SHIFT_PIN_DS   4
-#define DHT_PIN A0
+#define DHT_PIN 7
 #define DHT_TYPE DHT11
 #define BUZZER_PIN 13
-#define TRIGGER_PIN A1
+// #define TRIGGER_PIN A1  // removed for now (test-only)
 
 SevSegShift sevseg(SHIFT_PIN_DS, SHIFT_PIN_SHCP, SHIFT_PIN_STCP, 1, true);
 DHT dht(DHT_PIN, DHT_TYPE);
@@ -53,7 +53,7 @@ int noteCount = sizeof(melody) / sizeof(melody[0]) - 1;
 void setup() {
   Serial.begin(9600);
   pinMode(BUZZER_PIN, OUTPUT);
-  pinMode(TRIGGER_PIN, INPUT_PULLUP);
+  // pinMode(TRIGGER_PIN, INPUT_PULLUP);
   byte numDigits = 4;
   byte digitPins[] = {12, 11, 10, 9};
   byte segmentPins[] = {0, 1, 2, 3, 4, 5, 6, 7};
@@ -64,7 +64,7 @@ void setup() {
 }
 
 void loop() {
-  bool triggered = digitalRead(TRIGGER_PIN) == LOW;
+  bool triggered = false; // alarm input disabled for now
 
   if (triggered) {
     if (!alarmActive) {
